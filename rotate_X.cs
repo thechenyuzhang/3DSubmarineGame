@@ -1,15 +1,10 @@
-﻿using UnityEngine;
-using System.Collections;
+using UnityEngine;
 
+// Use the original one degree per frame at 60 fps as the default speed.
 public class rotate_X : MonoBehaviour {
+    [SerializeField] private float degreesPerSecond = 60f;
 
-	// Use this for initialization
-	void Start () {
-	
-	}
-	
-	// Update is called once per frame
-	void Update () {
-		transform.Rotate(1, 0, 0);
-	}
+    void Update() {
+        transform.Rotate(degreesPerSecond * Time.deltaTime, 0f, 0f);
+    }
 }
