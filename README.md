@@ -1,10 +1,8 @@
-# Underwater movement · Unity scene archive
+# Underwater movement · A Unity timing study
 
-This early Unity study explores motion and camera perspective in an underwater scene. The repository preserves scene assets and C# components from the prototype.
+In this submarine scene I wanted to understand why the same movement could feel different on two computers. Rotating by one degree per frame looks right at 60 frames per second. At 30, it takes twice as long to turn.
 
-## Why time belongs in an animation update
-
-If an object advances one degree every frame, the apparent speed depends on how many frames the computer draws. The component instead expresses its speed in degrees per second and scales each update by elapsed time.
+[The C# component](rotate_X.cs) exposes a default speed of 60 degrees per second. It multiplies that value by `Time.deltaTime` on each update and applies the result around the local X axis.
 
 | Illustrative frame rate | Rotation per frame at the default setting | Rotation after one second |
 |---|---:|---:|
@@ -12,20 +10,17 @@ If an object advances one degree every frame, the apparent speed depends on how 
 | 60 FPS | 1° | 60° |
 | 120 FPS | 0.5° | 60° |
 
-These are calculated examples. A running scene can have uneven frame times, so a practical check would compare the angle after the same elapsed interval in each run.
+These are calculated values. The more revealing case is two uneven frames of 10 ms and 40 ms. Their rotations should add to `0.6° + 2.4° = 3°`, the same as one 50 ms update. That gives me a check for the movement rule even when frame timing varies.
 
-## Implementation
+The [scene](DemoGame.unity) and component are tracked. This archive lacks `ProjectSettings` and a package manifest. The review covered source only. Unity playback and gameplay remain unverified.
 
-Inspect [the scene](DemoGame.unity) and [the rotation component](rotate_X.cs). The rotation speed is exposed in degrees per second, with a default of 60. Multiplying by frame time keeps a constant angular speed across frame rates.
-
-A complete run needs the original Unity project metadata and compatible assets. This snapshot lacks `ProjectSettings` and a package manifest. The original author also linked an [external asset archive](https://www.dropbox.com/s/tl5dyw7ozspyq9j/Assets.zip?dl=0), whose availability is unverified.
-
-## Local check
+<details>
+<summary>Inspect the partial archive</summary>
 
 ```sh
 git ls-files -- DemoGame.unity rotate_X.cs
 ```
 
-## Verification and limits
+This lists the tracked files without opening the scene. A build requires the original project metadata and compatible assets. The original [external asset archive](https://www.dropbox.com/s/tl5dyw7ozspyq9j/Assets.zip?dl=0) is linked for provenance. Its availability is unverified.
 
-The scene and rotation source are tracked. The timing change has been reviewed at source level. No Unity build or gameplay result is claimed.
+</details>
